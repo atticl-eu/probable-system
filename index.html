@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>me.atticl.eu</title>
+  <meta name="description" content="atticl — linux, compilers, networking." />
+
+  <!-- Tailwind CSS -->
+  <link href="/src/style.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-4 py-12 selection:bg-red-900 selection:text-white">
+
+  <main class="w-full max-w-xl">
+    <div class="carrd-box rounded-xl overflow-hidden">
+
+      <!-- HEADER WITH BANNER BEHIND IDENTITY -->
+      <header class="relative overflow-hidden">
+        <img src="/banner.gif" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+        <!-- Dark vignette & bottom fade into card body -->
+        <div class="absolute inset-0 bg-linear-to-b from-black/30 via-crimson-950/55 to-crimson-950 pointer-events-none"></div>
+
+        <!-- Foreground Header Content -->
+        <div class="relative z-10 px-8 pt-12 pb-6">
+          <div class="flex items-center gap-5">
+            <div class="w-22 h-22 rounded-full overflow-hidden border border-[#471818] bg-[#120404] shrink-0">
+              <img src="/pfp.png" alt="atticl" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Name & Subtext directly over banner -->
+            <div class="min-w-0">
+              <h1 class="gothic-name text-[44px] leading-none">atticl</h1>
+              <div class="mt-2 flex items-center gap-2 text-xs font-mono text-[#b38f8f]">
+                <span>he/him</span>
+                <span class="text-[#592b2b]">/</span>
+                <span>nl</span>
+              </div>
+              <p class="mt-1 text-xs text-[#cbb0b0] italic">Do What You Can't</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MINIMAL CARRD NAVIGATION -->
+      <nav class="px-8 border-b border-[#260d0d] flex items-center gap-6 text-xs font-mono" aria-label="Sections">
+        <button type="button" data-tab="about" class="tab-btn active py-3 cursor-pointer">home</button>
+        <button type="button" data-tab="stack" class="tab-btn py-3 cursor-pointer">setup</button>
+        <button type="button" data-tab="links" class="tab-btn py-3 cursor-pointer">links</button>
+      </nav>
+
+      <!-- CONTENT BODY -->
+      <div class="p-8">
+
+        <!-- TAB: HOME -->
+        <section id="tab-about" class="tab-panel active space-y-5">
+          <div class="space-y-3 text-sm leading-relaxed text-[#d9c5c5]">
+            <p>
+              Systems programmer in the Netherlands. Mostly writing Rust and C-building custom Linux images, compilers, and overlay networking tools.
+            </p>
+          </div>
+
+          <!-- Minimal Music / Track Line -->
+          <div class="row-item rounded-lg px-4 py-3 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-red-500 font-mono text-[11px]">♪</span>
+              <span class="text-[#d9c5c5] truncate">Pierce The Veil — So Far So Fake</span>
+            </div>
+            <span class="font-mono text-[11px] text-[#7d5b5b] shrink-0">03:56</span>
+          </div>
+
+          <!-- Direct Shortcuts -->
+          <div class="grid grid-cols-3 gap-2.5 pt-1">
+            <a href="https://github.com/atticl-eu" target="_blank" rel="noopener noreferrer" class="row-item rounded-lg px-4 py-3 flex items-center justify-between text-xs">
+              <span class="font-mono text-[#e3d2d2]">github</span>
+              <span class="text-[#7d5b5b]">↗</span>
+            </a>
+            <button type="button" data-copy="atticl" data-copy-label="copied discord: atticl" class="row-item rounded-lg px-4 py-3 flex items-center justify-between text-xs text-left cursor-pointer">
+              <span class="font-mono text-[#e3d2d2]">discord</span>
+              <span class="font-mono text-[10px] text-[#7d5b5b]">copy</span>
+            </button>
+            <button type="button" data-copy="hello@atticl.eu" data-copy-label="copied email" class="row-item rounded-lg px-4 py-3 flex items-center justify-between text-xs text-left cursor-pointer">
+              <span class="font-mono text-[#e3d2d2]">email</span>
+              <span class="font-mono text-[10px] text-[#7d5b5b]">copy</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB: SETUP -->
+        <section id="tab-stack" class="tab-panel space-y-3.5 text-xs">
+          <div class="row-item rounded-lg p-4 space-y-2.5">
+            <div class="font-mono text-[11px] text-[#8f6868]">machine</div>
+            <div class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 text-[#d9c5c5]">
+              <span class="text-[#8f6868]">os</span><span>Arch Linux</span>
+              <span class="text-[#8f6868]">wm</span><span>Hyprland / Caelestia</span>
+              <span class="text-[#8f6868]">editor</span><span>Zed</span>
+              <span class="text-[#8f6868]">gpu / cpu</span>
+              <div class="space-y-1">
+                <div><span class="text-[#8f6868] font-mono text-[11px]">PC:</span> AMD RX 7700XT, Ryzen 7 5800X3D</div>
+                <div><span class="text-[#8f6868] font-mono text-[11px]">LAPTOP:</span> RTX 4050 Mobile, Ryzen 7 7735HS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-item rounded-lg p-4 space-y-2.5">
+            <div class="font-mono text-[11px] text-[#8f6868]">languages</div>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#d9c5c5]">
+              <a href="https://www.rust-lang.org/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Rust</a>
+              <a href="https://en.cppreference.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">C/C++</a>
+              <a href="https://en.wikipedia.org/wiki/Assembly_language" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Assembly</a>
+              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Python</a>
+            </div>
+          </div>
+
+          <div class="row-item rounded-lg p-4 space-y-2.5">
+            <div class="font-mono text-[11px] text-[#8f6868]">infra</div>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#d9c5c5]">
+              <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Docker</a>
+              <a href="https://traefik.io/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Traefik</a>
+              <a href="https://garagehq.deuxfleurs.fr/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">Garage S3</a>
+              <a href="https://www.wireguard.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#120505] border border-[#2e1111] hover:border-crimson-700 hover:text-blush-100 transition-colors duration-150">WireGuard</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: LINKS -->
+        <section id="tab-links" class="tab-panel space-y-2.5 text-xs">
+          <button type="button" data-copy="atticl" data-copy-label="copied discord: atticl" class="row-item w-full rounded-lg px-4 py-3 flex items-center justify-between text-left cursor-pointer">
+            <span class="text-[#e3d2d2]">Discord</span>
+            <span class="font-mono text-[11px] text-[#8f6868]">atticl</span>
+          </button>
+
+          <a href="https://github.com/atticl-eu" target="_blank" rel="noopener noreferrer" class="row-item w-full rounded-lg px-4 py-3 flex items-center justify-between">
+            <span class="text-[#e3d2d2]">GitHub</span>
+            <span class="font-mono text-[11px] text-[#8f6868]">github.com/atticl-eu ↗</span>
+          </a>
+
+          <button type="button" data-copy="https://atticl.eu" data-copy-label="copied url: https://atticl.eu" class="row-item w-full rounded-lg px-4 py-3 flex items-center justify-between text-left cursor-pointer">
+            <span class="text-[#e3d2d2]">Domain</span>
+            <span class="font-mono text-[11px] text-[#8f6868]">atticl.eu</span>
+          </button>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-7 pt-4 border-t border-[#240c0c] flex items-center justify-between font-mono text-[11px] text-[#6e4e4e]">
+          <span>atticl.eu</span>
+          <span id="nlClock">14:25 CET</span>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Copy Toast -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-150">
+    <div id="toastMessage" class="px-3.5 py-1.5 rounded-md bg-[#1c0909] border border-[#4a1818] text-[#e8d8d8] text-xs font-mono shadow-lg">
+      copied
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

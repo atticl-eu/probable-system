@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-gothic: "UnifrakturMaguntia", serif;
+
+  /* Custom Crimson/Dark Palette */
+  --color-void: #090303;
+  --color-crimson-950: #140707;
+  --color-crimson-900: #1a0a0a;
+  --color-crimson-850: #210c0c;
+  --color-crimson-800: #2b1010;
+  --color-crimson-750: #321212;
+  --color-crimson-700: #4a1919;
+  --color-crimson-500: #d92626;
+  --color-crimson-400: #e62e2e;
+
+  /* Custom Text Shades */
+  --color-blush-100: #f2e4e4;
+  --color-blush-200: #e8d8d8;
+  --color-blush-300: #d6bcbc;
+  --color-blush-500: #8f6b6b;
+
+  /* Custom Shadows */
+  --shadow-carrd: 0 20px 50px rgba(0, 0, 0, 0.85);
+  --drop-shadow-gothic: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-void text-blush-200 font-sans min-h-screen;
+  }
+}
+
+@layer components {
+  .carrd-box {
+    @apply bg-crimson-950 border border-crimson-800 shadow-carrd;
+  }
+
+  .gothic-name {
+    font-family: var(--font-gothic);
+    color: var(--color-blush-100);
+    filter: drop-shadow(var(--drop-shadow-gothic));
+  }
+
+  .tab-btn {
+    @apply relative text-blush-500 transition-colors duration-150 hover:text-blush-200;
+  }
+
+  .tab-btn.active {
+    @apply text-blush-100;
+  }
+
+  .tab-btn.active::after {
+    content: "";
+    @apply absolute bottom-0 left-0 right-0 h-px bg-crimson-500;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .row-item {
+    @apply bg-crimson-900/80 border border-crimson-800/80 transition-colors duration-150 hover:bg-crimson-850 hover:border-crimson-700;
+  }
+}
